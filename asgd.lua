@@ -65,7 +65,7 @@ function optim.asgd(opfunc, x, config, state)
 
    -- (5) update eta_t and mu_t
    state.t = state.t + 1
-   state.eta_t = config.eta0 / math.pow((1 + config.lambda * config.eta0 * state.t), config.alpha)
+   state.eta_t = config.eta0 / (1 + config.lambda * config.eta0 * state.t)^config.alpha
    state.mu_t = 1 / math.max(1, state.t - config.t0)
 
    -- return x*, f(x) before optimization, and average(x_t0,x_t1,x_t2,...)

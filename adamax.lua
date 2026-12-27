@@ -19,6 +19,8 @@ RETURN:
 
 ]]
 
+local unpack = unpack or table.unpack
+
 function optim.adamax(opfunc, x, config, state)
    -- (0) get/update state
    local config = config or {}
