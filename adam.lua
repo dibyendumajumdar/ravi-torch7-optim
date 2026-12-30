@@ -12,6 +12,9 @@ ARGS:
 - 'config.beta2'             : second moment coefficient
 - 'config.epsilon'           : for numerical stability
 - 'config.weightDecay'       : weight decay
+- 'config.amsgrad'           : use the AMSGrad variant from "On the Convergence of Adam and
+                              Beyond" (https://openreview.net/forum?id=ryQu7f-RZ): the step
+                              is divided by the largest second moment seen so far
 - 'state'                    : a table describing the state of the optimizer; after each
                               call the state is modified
 
@@ -32,6 +35,7 @@ function optim.adam(opfunc, x, config, state)
    local beta2 = config.beta2 or 0.999
    local epsilon = config.epsilon or 1e-8
    local wd = config.weightDecay or 0
+   local amsgrad = config.amsgrad or false
 
    -- (1) evaluate f(x) and df/dx
    local fx, dfdx = opfunc(x)
@@ -59,7 +63,14 @@ function optim.adam(opfunc, x, config, state)
    state.m:mul(beta1):add(1-beta1, dfdx)
    state.v:mul(beta2):addcmul(1-beta2, dfdx, dfdx)
 
-   state.denom:copy(state.v):sqrt():add(epsilon)
+   if amsgrad then
+      -- the maximum of all second moment averages so far
+      state.maxV = state.maxV or x.new(dfdx:size()):zero()
+      state.maxV:cmax(state.maxV, state.v)
+      state.denom:copy(state.maxV):sqrt():add(epsilon)
+   else
+      state.denom:copy(state.v):sqrt():add(epsilon)
+   end
 
    local biasCorrection1 = 1 - beta1^state.t
    local biasCorrection2 = 1 - beta2^state.t

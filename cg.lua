@@ -46,7 +46,7 @@ function optim.cg(opfunc, x, config, state)
    local verbose = config.verbose or 0
 
    local i = 0
-   local ls_failed = 0
+   local ls_failed = false
    local fx  = {}
 
    -- we need three points for the interpolation/extrapolation stuff
@@ -180,7 +180,7 @@ function optim.cg(opfunc, x, config, state)
 
          z1 = z1 * math.min(ratio, d1/(d2-1e-320))
          d1 = d2
-         ls_failed = 0
+         ls_failed = false
       else
          x:copy(x0)
          f1 = f0
@@ -195,7 +195,7 @@ function optim.cg(opfunc, x, config, state)
          s:mul(-1)
          d1 = -s:dot(s)
          z1 = 1/(1-d1)
-         ls_failed = 1
+         ls_failed = true
       end
    end
    state.df0 = df0

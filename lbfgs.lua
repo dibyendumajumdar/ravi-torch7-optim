@@ -164,7 +164,7 @@ function optim.lbfgs(opfunc, x, config, state)
          end
 
          -- multiply by initial Hessian
-         r = d  -- share the same buffer, since we don't need the old d
+         local r = d  -- share the same buffer, since we don't need the old d
          r:mul(q, Hdiag)  -- q[1] * Hdiag
          for i = 1,k do
             local be_i = old_stps[i]:dot(r) * ro[i]

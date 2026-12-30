@@ -29,5 +29,6 @@ require('optim.checkgrad')
 -- tools
 require('optim.ConfusionMatrix')
 require('optim.Logger')
+require('optim.lr_scheduler')
 
 return optim

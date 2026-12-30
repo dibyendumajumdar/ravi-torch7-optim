@@ -44,6 +44,7 @@ function optim.sgd(opfunc, x, config, state)
    local fx,dfdx = opfunc(x)
 
    -- (2) weight decay with single or individual parameters
+   assert(wd == 0 or not wds, 'only one of weightDecay and weightDecays can be given')
    if wd ~= 0 then
       dfdx:add(wd, x)
    elseif wds then
