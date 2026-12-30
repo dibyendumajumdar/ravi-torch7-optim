@@ -75,7 +75,7 @@ function optim.lbfgs(opfunc, x, config, state)
    if tmp1:sum() <= tolFun then
       -- optimality condition below tolFun
       verbose('optimality condition below tolFun')
-      return x,f_hist
+      return x,f_hist,currentFuncEval
    end
 
    if not state.dir_bufs then
